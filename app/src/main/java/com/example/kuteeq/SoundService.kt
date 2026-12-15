@@ -51,7 +51,7 @@ class AlarmSoundService : Service() {
 
     private fun activityPendingIntent(alarm: AlarmItem?, action: String? = null): PendingIntent {
         val intent = Intent(this, AlarmRingActivity::class.java).apply {
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTBÖITY_CLEAR_TOP)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
             if (alarm != null) putExtra(AlarmScheduler.EXTRA_ALARM_ID, alarm.id)
             if (action != null) putExtra("action", action)
         }
